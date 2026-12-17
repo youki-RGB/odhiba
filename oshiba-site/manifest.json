@@ -1,4 +1,5 @@
 {
+  "id": "/",
   "name": "OSHIBA（オシバ）",
   "short_name": "OSHIBA",
   "description": "推せるときに、推そう。VTuberの推し活コミュニティ",
@@ -19,5 +20,7 @@
       "purpose": "any maskable"
     }
   ],
-  "scope": "/"
+  "scope": "/",
+  "lang": "ja",
+  "orientation": "portrait"
 }

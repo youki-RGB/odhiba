@@ -293,3 +293,27 @@ kbd{font:700 12px/1 system-ui;border:1.5px solid currentColor;border-radius:5px;
 .code{font:800 22px/1 ui-monospace,Menlo,monospace;letter-spacing:.08em;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:8px 14px;display:inline-block}
 .inq{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff}
 .inq small{color:var(--mute)}
+/* ---- 中央揃えの調整 ---- */
+.sq .b{align-items:center;text-align:center}
+.sq .tg,.sq .acts{justify-content:center}
+.stat{text-align:center}
+.empty{display:flex;flex-direction:column;align-items:center;gap:4px}
+.ad{margin-left:auto;margin-right:auto;max-width:970px}
+.hero2 p{text-align:center}
+@media(max-width:700px){
+  .dtop{flex-direction:column;align-items:center;text-align:center;gap:10px}
+  .dtop .av{width:112px;height:112px}
+  .dacts{margin:0;justify-content:center;width:100%}
+  .mine .top{justify-content:center;text-align:center}
+  .mine .note{text-align:center}
+  .band{flex-direction:column;text-align:center;align-items:center}
+  footer .wrap{justify-content:center;text-align:center}
+  .tools{justify-content:center}
+  .sub{text-align:left}
+  .lvc{max-width:82vw}
+  .pick,.today3{scroll-padding:0 7%}
+  .info{text-align:left}
+}
+.md h2,.md>p{text-align:center}
+.md .steps{text-align:left}
+.a2hs{max-width:520px;margin:0 auto}

@@ -674,24 +674,50 @@ document.addEventListener('keydown', e => {
   }
 });
 
-// ---------- ホーム画面に追加の案内 ----------
-const SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="#1e7cf2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg>';
-const ua = navigator.userAgent, isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), isAndroid = /Android/.test(ua);
-const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
-let installEv = null; window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEv = e; });
-function howTo() {
-  if (installEv) { installEv.prompt(); installEv = null; return; }
-  modal(`<h2>ホーム画面に追加</h2><p style="margin:0">追加すると、アプリみたいにワンタップで開けます。</p>
-  ${isAndroid ? `<ol class="steps"><li>Chromeで開く</li><li>右上の「⋮」メニューをタップ</li><li>「ホーム画面に追加」または「アプリをインストール」</li></ol>`
-    : `<ol class="steps"><li>Safariで開く</li><li>画面下の共有ボタン ${SHARE} をタップ</li><li>下にスクロールして「ホーム画面に追加」</li><li>右上の「追加」をタップ</li></ol>`}
-  <button class="pri" type="button" data-close>わかった</button>`);
+// ---------- ホーム画面に追加の案内（端末とブラウザごとに案内を変える） ----------
+const ua = navigator.userAgent;
+const isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const isAndroid = /Android/.test(ua);
+const inApp = /Line\/|Instagram|FBAN|FBAV|FB_IAB|Twitter|TikTok|BytedanceWebview|musical_ly|YJApp/i.test(ua); // LINE・Instagram・Facebook・X・TikTok・Yahoo!アプリの中のブラウザ
+const isIOSChrome = isIOS && /CriOS/.test(ua), isIOSOther = isIOS && /FxiOS|EdgiOS|OPiOS/.test(ua);
+const isSamsung = /SamsungBrowser/.test(ua);
+const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const ICON = {
+  share: '<svg viewBox="0 0 24 24" fill="none" stroke="#1e7cf2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="共有"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg>',
+  more: '<svg viewBox="0 0 24 24" aria-label="その他"><circle cx="5" cy="12" r="2" fill="#1e7cf2"/><circle cx="12" cy="12" r="2" fill="#1e7cf2"/><circle cx="19" cy="12" r="2" fill="#1e7cf2"/></svg>',
+  dots: '<svg viewBox="0 0 24 24" aria-label="メニュー"><circle cx="12" cy="5" r="2" fill="#444"/><circle cx="12" cy="12" r="2" fill="#444"/><circle cx="12" cy="19" r="2" fill="#444"/></svg>'
+};
+let installEv = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEv = e; });
+window.addEventListener('appinstalled', () => { $('#a2hs').hidden = true; toast('ホーム画面に追加しました！'); });
+function guide() {
+  if (standalone()) return `<p style="margin:0">もうホーム画面から開いています。ありがとうございます！</p>`;
+  if (inApp) return `<p style="margin:0">いま、LINEやXなどのアプリの中でページを開いています。この画面からはホーム画面に追加できません。</p>
+    <ol class="steps"><li>画面の右上か右下にある ${ICON.dots} や「…」のメニューを押す</li><li>「<b>${isIOS ? 'Safari' : 'ブラウザ'}で開く</b>」を選ぶ</li><li>開いたページで、もう一度このボタンを押す</li></ol>
+    <button class="sec" type="button" data-copy="${siteUrl()}">アドレスをコピーする</button>`;
+  if (isIOS && (isIOSChrome || isIOSOther)) return `<ol class="steps"><li>アドレス欄の右の共有ボタン ${ICON.share} を押す</li><li>「<b>ホーム画面に追加</b>」を押す（見つからないときは「その他」の中）</li><li>右上の「<b>追加</b>」を押す</li></ol>
+    <p class="note" style="margin:0">うまくいかないときは、Safariで開いてから追加してください。</p>`;
+  if (isIOS) return `<ol class="steps"><li>画面右下の ${ICON.more}（その他）を押す<br><small class="note">画面の下か上に共有ボタン ${ICON.share} があるときは、それを押して②へ</small></li><li>「<b>共有</b>」を押す</li><li>下の段の「<b>その他</b>」を押して、「<b>ホーム画面に追加</b>」を押す</li><li>「Webアプリとして開く」はオンのまま、右上の「<b>追加</b>」を押す</li></ol>`;
+  if (isAndroid && isSamsung) return `<ol class="steps"><li>画面下の「≡」メニューを押す</li><li>「<b>ページを追加</b>」→「<b>ホーム画面</b>」を押す</li></ol>`;
+  if (isAndroid) return `<ol class="steps"><li>右上の ${ICON.dots} メニューを押す</li><li>「<b>アプリをインストール</b>」か「<b>ホーム画面に追加</b>」を押す</li><li>「<b>インストール</b>」（または「追加」）を押す</li></ol>`;
+  return `<p style="margin:0">スマホで <b>${esc(siteUrl())}</b> を開くと、ホーム画面に追加できます。</p><p class="note" style="margin:0">パソコンのChromeやEdgeなら、アドレス欄の右のインストールのマークから、アプリとして入れることもできます。</p>`;
 }
-let dismissed = false; try { dismissed = localStorage.getItem('a2hs') === 'x'; } catch (e) { }
-if (!standalone && !dismissed && (isIOS || isAndroid)) setTimeout(() => { $('#a2hs').hidden = false; }, 4000);
+async function howTo() {
+  if (installEv && !inApp) {           // Androidなど、ボタン1つで追加できるとき
+    installEv.prompt();
+    const r = await installEv.userChoice.catch(() => null);
+    installEv = null;
+    if (r && r.outcome === 'accepted') { $('#a2hs').hidden = true; return; }
+  }
+  modal(`<h2>ホーム画面に追加</h2><p style="margin:0">追加すると、アプリみたいにワンタップで開けます。</p>${guide()}<button class="pri" type="button" data-close>わかった</button>`);
+}
+let hideUntil = 0; try { hideUntil = +localStorage.getItem('a2hsUntil') || 0; } catch (e) { }
+if (!standalone() && (isIOS || isAndroid) && Date.now() > hideUntil) setTimeout(() => { $('#a2hs').hidden = false; }, 4000);
 $('#a2hsHow').addEventListener('click', howTo);
 $('#howLink').addEventListener('click', e => { e.preventDefault(); howTo(); });
 document.addEventListener('click', e => { if (e.target.closest('#drA2hs')) { e.preventDefault(); setTimeout(howTo, 10); } });
-$('#a2hsX').addEventListener('click', () => { $('#a2hs').hidden = true; try { localStorage.setItem('a2hs', 'x'); } catch (e) { } });
+$('#a2hsX').addEventListener('click', () => { $('#a2hs').hidden = true; try { localStorage.setItem('a2hsUntil', String(Date.now() + 7 * 864e5)); } catch (e) { } }); // ×で7日間は出さない
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('/sw.js').catch(() => { });
 
 // ---------- 起動 ----------
 sb.auth.onAuthStateChange((ev) => { if (ev === 'PASSWORD_RECOVERY' && location.pathname !== '/reset') location.href = '/reset'; });
