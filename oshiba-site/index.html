@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OSHIBA（オシバ）｜推せるときに、推そう。</title>
+<meta name="description" content="OSHIBA（オシバ）はVTuberの推し活コミュニティ。毎日届く応援ポイントで推しを応援し、まだ知らない新人VTuberも見つけられます。">
+<meta property="og:site_name" content="OSHIBA">
+<meta property="og:title" content="OSHIBA（オシバ）｜推せるときに、推そう。">
+<meta property="og:description" content="毎日届く応援ポイントで推しを応援。まだ知らない新人VTuberも、ここで見つかる。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/banner.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="OSHIBA">
+<meta name="theme-color" content="#fed335">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header><div class="wrap">
+  <button class="hb" id="hb" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="dr"><span></span><span></span><span></span></button>
+  <a class="logo" href="/" aria-label="OSHIBA トップへ"><img src="/logo.png" alt="OSHIBA" width="137" height="36"></a>
+  <nav id="nav"><a href="/">探す</a><a href="/today">今日の配信</a><a href="/rank">ランキング</a><a href="/mypage">マイページ</a><span id="me"></span></nav>
+</div></header>
+<div class="dr" id="dr" hidden><nav class="drp" id="drp" aria-label="メニュー"></nav></div>
+
+<main id="app"><div class="loading">読み込み中…</div></main>
+
+<footer><div class="wrap">
+  <strong>OSHIBA（オシバ）</strong>
+  <a href="#" id="howLink">ホーム画面に追加</a><a href="/terms">利用規約</a><a href="/privacy">プライバシーポリシー</a><a href="/about">運営者情報</a><a href="/contact">お問い合わせ・削除依頼</a>
+</div></footer>
+
+<div class="ov" id="ov"><div class="md" id="md" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<div class="a2hs" id="a2hs" hidden><img src="/apple-touch-icon.png" alt=""><div><strong>ホーム画面に追加</strong><small>アプリみたいにワンタップで推しの配信予定をチェック</small></div><button class="pri" id="a2hsHow" type="button">追加する</button><button class="x" id="a2hsX" type="button" aria-label="閉じる">×</button></div>
+
+<script type="module" src="/assets/app.js"></script>
+</body>
+</html>
