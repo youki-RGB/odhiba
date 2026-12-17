@@ -1,0 +1,26 @@
+{
+  "id": "/",
+  "name": "OSHIBA（オシバ）",
+  "short_name": "OSHIBA",
+  "description": "推せるときに、推そう。VTuberの推し活コミュニティ",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#fed335",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "scope": "/",
+  "lang": "ja",
+  "orientation": "portrait"
+}
